@@ -1,89 +1,113 @@
-# GS Company - Frontend Challenge 🚀
+# GS Company - CRM de Atendimento WhatsApp
 
-Bem-vindo ao desafio técnico para vaga de Junior na **GS Company**!
+> Documentação do desafio [aqui](./README-CHALLENGE.md)
 
-Este repositório contém um *scaffold* (estrutura inicial) de um projeto Next.js simulando nosso produto principal: um **CRM de Atendimento para WhatsApp**.
+Projeto desenvolvido como parte do desafio técnico para vaga de desenvolvedor na GS Company. A aplicação simula um CRM de atendimento para WhatsApp com funcionalidades de chat, gestão de campanhas e dashboard.
 
-## 📝 O Desafio
+## Funcionalidades Implementadas
 
-Sua missão é transformar este esqueleto em um painel funcional de atendimento. Você atuará como se estivesse implementando uma feature real para nossa equipe de suporte.
+### Página de Chat (`/chat`)
 
-O foco principal é avaliar sua familiaridade com **React/Next.js**, **TypeScript**, **Gerenciamento de Estado** e consumo de **APIs**.
+- Listagem de contatos com avatar, nome e última mensagem
+- Filtro de busca por nome
+- Área de chat com histórico de mensagens
+- Diferenciação visual entre mensagens enviadas e recebidas
+- Envio de mensagens com Optimistic UI
+- Templates de mensagem para respostas rápidas
+- Notas internas por contato
+- Sistema de etiquetas/tags para categorização
 
-### O Cenário
-Na GS Company, nossos clientes utilizam este painel para responder mensagens de leads e clientes vindas do WhatsApp (API Oficial ou Não-Oficial). A agilidade e a organização são essenciais.
+### Página de Campanhas (`/campaigns`)
 
-## 🎯 Objetivos (Requisitos Obrigatórios)
+- Listagem de campanhas de disparo em massa
+- Visualização por status (rascunho, agendada, em execução, concluída)
+- Criação de novas campanhas via modal
+- Estatísticas de cada campanha (enviadas, entregues, lidas, falhas)
+- Barra de progresso para campanhas em execução
 
-Você deve completar os componentes em `src/components/` e a página `src/app/chat/page.tsx` para atingir os seguintes objetivos:
+### Página de Dashboard (`/dashboard`)
 
-1.  **Listagem de Contatos (`Sidebar`)**:
-    *   Consumir a rota `/api/contacts` para listar os usuários.
-    *   Exibir Avatar, Nome e a Última Mensagem (se houver).
-    *   Implementar um filtro de busca por nome.
+- Métricas de atendimento (chats ativos, em espera, tempo médio de resposta)
+- Contagem de mensagens enviadas e recebidas no dia
+- Listagem da equipe com status online/offline
+- Gerenciamento de filas de atendimento
+- Configurações do sistema (horário de funcionamento, resposta automática)
 
-2.  **Área de Chat (`ChatWindow`)**:
-    *   Ao clicar em um contato na Sidebar, carregar o histórico de mensagens usando `/api/messages?contactId={id}`.
-    *   Diferenciar visualmente mensagens enviadas (`outbound`) das recebidas (`inbound`).
-    *   Exibir horário da mensagem.
+### Prints das Páginas
 
-3.  **Envio de Mensagens**:
-    *   Implementar o input de texto e botão de enviar.
-    *   Ao enviar, fazer um POST para `/api/messages`.
-    *   **Importante:** Atualizar a interface imediatamente (Optimistic UI) enquanto a requisição acontece.
+<details>
+<summary>Chat</summary>
 
-## 🌟 Bônus (Diferenciais)
+![Print-Chat](./prints/print-chat.png)
 
-Se quiser se destacar, implemente funcionalidades extras usando as rotas opcionais já criadas:
+</details>
 
-### 1. Funcionalidades de Chat
-- **Templates de Mensagem** (`/api/templates`): Permita selecionar respostas rápidas.
-- **Notas Internas** (`/api/notes`): Adicione notas privadas em um contato.
-- **Etiquetas/Tags** (`/api/tags`): Categorize contatos (ex: "Cliente VIP", "Suporte").
+<details>
+<summary>Campanhas</summary>
 
-### 2. Gestão e Dashboard
-- **Equipe** (`/api/users`): Mostre quem está online/offline.
-- **Filas** (`/api/queues`): Simule transferência de atendimentos entre departamentos.
-- **Dashboard** (`/api/analytics`): Crie gráficos com os dados de atendimento.
-- **Configurações** (`/api/settings`): Permita editar horário de funcionamento ou mensagens automáticas.
+![Print-Campanhas](./prints/print-campaigns.png)
 
-### 3. Marketing
-- **Campanhas** (`/api/campaigns`): Liste campanhas de disparo em massa e seus status.
+</details>
 
----
+<details>
+<summary>Dashboard</summary>
 
-## 🛠 Tecnologias Recomendadas
+![Print-Dashboard](./prints/print-dashboard.png)
 
-O projeto já está configurado com:
-*   [Next.js 16+](https://nextjs.org/) (App Router)
-*   [TypeScript](https://www.typescriptlang.org/)
-*   [Tailwind CSS](https://tailwindcss.com/)
-*   [ESLint](https://eslint.org/)
+</details>
 
-## 🚀 Como Rodar
+## Conceitos e Padrões Aplicados
 
-1.  Instale as dependências:
-    ```bash
-    npm install
-    ```
+### API Client
 
-2.  Rode o servidor de desenvolvimento:
-    ```bash
-    npm run dev
-    ```
+Criação de um cliente HTTP centralizado seguindo o padrão Singleton. Todas as requisições passam por uma única classe que implementa uma interface definida (contrato), facilitando a manutenção e possíveis trocas de implementação no futuro.
 
-3.  Acesse [http://localhost:3000](http://localhost:3000).
+```
+src/services/
+├── interfaces/
+│   └── api-client-service.ts  # Contrato da API
+└── internal/
+    └── api-client.ts          # Implementação Singleton
+```
 
-## 📦 Estrutura de Arquivos Relevante
+### Custom Hooks
 
-*   `src/app/api/`: Rotas simuladas do backend (contatos, mensagens, templates, notes, tags).
-*   `src/components/`: Onde você passará a maior parte do tempo.
-*   `src/types/`: Definições de tipos (já criadas para ajudar).
+Separação da lógica de negócio da interface através de hooks customizados. Cada hook encapsula o estado e as operações relacionadas a uma entidade, mantendo os componentes de UI mais limpos e focados na apresentação.
 
-## 💡 Dicas
+```
+src/hooks/
+├── useCampaigns.ts
+├── useTemplates.ts
+├── useNotes.ts
+└── ...
+```
 
-*   **Não se preocupe com design perfeito**, mas a usabilidade é importante.
-*   Use `console.log` para entender o formato dos dados retornados pela API.
-*   Preste atenção aos tipos no TypeScript. Evite `any`.
+### Centralização de Providers
 
-Boa sorte! Estamos ansiosos para ver sua solução. 🚀
+Todos os providers da aplicação (Context API) são centralizados em um único componente, evitando a necessidade de declarar `"use client"` no layout principal e facilitando a adição de novos contexts.
+
+```
+src/providers/
+└── providers.tsx  # Agrupa todos os providers
+```
+
+## Como Executar
+
+```bash
+# Instalar dependências
+npm install ou pnpm install
+
+# Rodar em desenvolvimento
+npm run dev ou pnpm run dev
+```
+
+Acesse [http://localhost:3000](http://localhost:3000)
+
+## Possíveis Melhorias Que Poderiam Ser Adicionadas
+
+- **Validação de formulários**: Implementar React Hook Form com Zod para validação robusta
+- **Biblioteca de componentes**: Utilizar shadcn/ui ou similar para acelerar o desenvolvimento
+- **Design System**: Definir um sistema de design mais estruturado para padronização dos componentes
+- **Testes**: Adicionar testes unitários e de integração
+- **Internacionalização**: Suporte a múltiplos idiomas
+- **Acessibilidade**: Melhorar a navegação por teclado e suporte a leitores de tela

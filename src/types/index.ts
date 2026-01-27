@@ -1,5 +1,25 @@
-export type MessageStatus = 'sent' | 'delivered' | 'read' | 'failed';
-export type MessageDirection = 'inbound' | 'outbound';
+export type MessageStatus = "sent" | "delivered" | "read" | "failed";
+export type MessageDirection = "inbound" | "outbound";
+
+export type RequestSuccess<T> = {
+  status: number;
+  data: T;
+  message: string | undefined;
+  success: true;
+};
+
+export type RequestFailure = {
+  status: number;
+  errorMessage: string;
+  success: false;
+};
+
+export type ApiResponse<T> = RequestSuccess<T> | RequestFailure;
+
+export type RequestOptions = {
+  headers?: HeadersInit;
+  timeout?: number;
+};
 
 export interface Message {
   id: string;
@@ -16,7 +36,7 @@ export interface Contact {
   email?: string;
   phoneNumber: string;
   profilePicture: string;
-  status: 'active' | 'inactive' | 'blocked';
+  status: "active" | "inactive" | "blocked";
   lastMessage?: {
     content: string;
     timestamp: string;
@@ -47,7 +67,7 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  role: 'admin' | 'agent' | 'supervisor';
+  role: "admin" | "agent" | "supervisor";
   avatar?: string;
   isOnline: boolean;
 }
@@ -62,7 +82,7 @@ export interface Queue {
 export interface Campaign {
   id: string;
   name: string;
-  status: 'draft' | 'scheduled' | 'running' | 'completed' | 'failed';
+  status: "draft" | "scheduled" | "running" | "completed" | "failed";
   scheduledAt?: string;
   createdAt: string;
   messageTemplateId?: string;

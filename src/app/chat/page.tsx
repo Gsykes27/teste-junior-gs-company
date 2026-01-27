@@ -1,5 +1,5 @@
-import { Sidebar } from '@/components/Sidebar';
-import { ChatWindow } from '@/components/ChatWindow';
+import { ChatWindow } from "@/components/chat/ChatWindow";
+import { Sidebar } from "@/components/chat/Sidebar";
 
 export default function ChatPage() {
   return (
