@@ -2,7 +2,7 @@ import { Message } from '@/types';
 import { NextResponse } from 'next/server';
 
 // Mock Data
-let messages: Message[] = [
+const messages: Message[] = [
   {
     id: 'm1',
     contactId: '1',

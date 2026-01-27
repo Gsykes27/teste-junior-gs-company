@@ -87,3 +87,24 @@ O projeto já está configurado com:
 *   Preste atenção aos tipos no TypeScript. Evite `any`.
 
 Boa sorte! Estamos ansiosos para ver sua solução. 🚀
+
+---
+
+## 🛠 Minha Implementação
+
+Finalizei o desafio focando não apenas nos requisitos básicos, mas também na experiência de uso e na organização do código. Abaixo um resumo do que foi feito:
+
+### Funcionalidades
+- **Chat e Sidebar**: Implementei a listagem de contatos com filtro de busca e a janela de chat com scroll automático e carregamento de histórico via contactId.
+- **Sistema de Notas**: Adicionei a alternância entre "Chat Ativo" e "Nota Ativa", permitindo salvar anotações internas no contato (exibidas com fundo amarelo).
+- **Templates e Equipe**: Criei o seletor de templates para respostas rápidas e a aba de equipe para ver quem está online.
+- **Identidade Visual**: Usei as tags e as cores configuradas na API para categorizar os leads (WhatsApp, Cliente, etc.).
+
+### Decisões Técnicas
+- **Tanstack Query (React Query)**: Optei por usar hooks do Tanstack Query para as requisições (`useQuery` e `useMutation`). Isso garante que os dados fiquem em cache e a interface seja atualizada de forma muito mais fluida sem precisar de muitos `useEffect`.
+- **Next.js Image**: Configurei o `next.config.ts` para aceitar os avatares externos do `ui-avatars.com`. Como as imagens são SVGs, também habilitei o `dangerouslyAllowSVG` para o Next.js conseguir renderizar e otimizar sem perder performance.
+- **Organização**: Separei a lógica de dados em hooks específicos dentro de `src/services/` para deixar os componentes de interface mais "burros" e focados apenas em renderização.
+- **UX**: Adicionei skeletons no carregamento lateral e do chat para uma percepção de velocidade melhor pro usuário.
+
+Espero que gostem do resultado! 🚀
+

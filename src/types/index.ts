@@ -5,7 +5,7 @@ export interface Message {
   id: string;
   contactId: string;
   content: string;
-  timestamp: string; // ISO string
+  timestamp: string;
   direction: MessageDirection;
   status: MessageStatus;
 }
@@ -35,6 +35,7 @@ export interface Note {
   contactId: string;
   content: string;
   timestamp: string;
+  isNote?: boolean;
 }
 
 export interface Tag {
