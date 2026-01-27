@@ -1,13 +1,18 @@
-import { Note } from '@/types';
-import { NextResponse } from 'next/server';
+import { Note } from "@/types";
+import { NextResponse } from "next/server";
 
-let notes: Note[] = [
-  { id: '1', contactId: '1', content: 'Cliente interessado no plano anual.', timestamp: new Date().toISOString() },
+const notes: Note[] = [
+  {
+    id: "1",
+    contactId: "1",
+    content: "Cliente interessado no plano anual.",
+    timestamp: new Date().toISOString(),
+  },
 ];
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const contactId = searchParams.get('contactId');
+  const contactId = searchParams.get("contactId");
 
   await new Promise((resolve) => setTimeout(resolve, 300));
 
@@ -22,7 +27,7 @@ export async function POST(request: Request) {
   const { contactId, content } = body;
 
   if (!contactId || !content) {
-    return NextResponse.json({ error: 'Missing fields' }, { status: 400 });
+    return NextResponse.json({ error: "Missing fields" }, { status: 400 });
   }
 
   const newNote: Note = {
