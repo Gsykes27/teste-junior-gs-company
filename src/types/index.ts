@@ -10,6 +10,12 @@ export interface Message {
   status: MessageStatus;
 }
 
+export interface Tag {
+  id: string;
+  name: string;
+  color: string;
+}
+
 export interface Contact {
   id: string;
   name: string;
@@ -21,7 +27,7 @@ export interface Contact {
     content: string;
     timestamp: string;
   };
-  tags: string[]; // e.g., "Lead", "Customer", "Support"
+  tags: Tag[]; // e.g., "Lead", "Customer", "Support"
 }
 
 export interface MessageTemplate {
@@ -37,11 +43,6 @@ export interface Note {
   timestamp: string;
 }
 
-export interface Tag {
-  id: string;
-  name: string;
-  color: string;
-}
 
 export interface User {
   id: string;
