@@ -2,7 +2,7 @@ import { Message } from '@/types';
 import { NextResponse } from 'next/server';
 
 // Mock Data
-let messages: Message[] = [
+const messages: Message[] = [
   {
     id: 'm1',
     contactId: '1',
@@ -87,4 +87,23 @@ export async function POST(request: Request) {
   messages.push(newMessage);
 
   return NextResponse.json(newMessage, { status: 201 });
+}
+
+export async function PATCH(request: Request) {
+  const body = await request.json().catch(() => null);
+  const contactId = body?.contactId as string | undefined;
+
+  if (!contactId) {
+    return NextResponse.json({ error: 'Missing contactId' }, { status: 400 });
+  }
+
+  let updated = 0;
+  for (const msg of messages) {
+    if (msg.contactId === contactId && msg.direction === 'inbound' && msg.status !== 'read') {
+      msg.status = 'read';
+      updated += 1;
+    }
+  }
+
+  return NextResponse.json({ updated });
 }

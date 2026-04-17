@@ -13,7 +13,7 @@ const contacts: Contact[] = [
       content: 'Olá, gostaria de saber mais sobre o plano Enterprise.',
       timestamp: new Date(Date.now() - 1000 * 60 * 30).toISOString(), // 30 mins ago
     },
-    tags: ['Lead', 'WhatsApp'],
+    tags: [{ id: '1', name: 'Lead', color: 'red' }, { id: '2', name: 'WhatsApp', color: 'blue' }],
   },
   {
     id: '2',
@@ -25,7 +25,7 @@ const contacts: Contact[] = [
       content: 'Obrigado pelo atendimento!',
       timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(), // 1 day ago
     },
-    tags: ['Cliente', 'Suporte'],
+    tags: [{ id: '3', name: 'Cliente', color: 'green' }, { id: '4', name: 'Suporte', color: 'blue' }],
   },
   {
     id: '3',
@@ -33,12 +33,11 @@ const contacts: Contact[] = [
     phoneNumber: '+5521977777777',
     profilePicture: 'https://ui-avatars.com/api/?name=Marcos+Oliveira&background=random',
     status: 'inactive',
-    tags: ['Inativo'],
+    tags: [{ id: '5', name: 'Inativo', color: 'gray' }],
   },
 ];
 
 export async function GET() {
-  // Simulating network delay
   await new Promise((resolve) => setTimeout(resolve, 500));
   return NextResponse.json(contacts);
 }
