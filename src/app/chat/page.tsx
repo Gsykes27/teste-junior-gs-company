@@ -33,8 +33,8 @@ export default function ChatPage() {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ contactId: contact.id }),
-          }).catch(() => {
-            console.error("error");
+          }).catch((e) => {
+            console.error("Erro ao selecionar contato", e);
           });
           setMessages((prev) =>
             prev.map((m) =>

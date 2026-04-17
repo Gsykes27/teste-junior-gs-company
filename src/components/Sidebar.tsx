@@ -38,8 +38,8 @@ export function Sidebar({
         throw new Error(`Falha ao buscar contatos: ${response.status}`);
       const data: Contact[] = await response.json();
       setContacts(data);
-    } catch (error) {
-      console.error("Erro ao buscar contatos:", error);
+    } catch (e) {
+      console.error("Erro ao buscar contatos:", e);
       setContactsError("Falha ao carregar contatos.");
     } finally {
       setLoading(false);
@@ -53,8 +53,8 @@ export function Sidebar({
         throw new Error(`Falha ao buscar tags: ${response.status}`);
       const data: Tag[] = await response.json();
       setTags(data);
-    } catch (error) {
-      console.error("Erro ao buscar tags:", error);
+    } catch (e) {
+      console.error("Erro ao buscar tags:", e);
     }
   }
 
