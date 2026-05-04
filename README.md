@@ -59,6 +59,7 @@ O projeto já está configurado com:
 *   [TypeScript](https://www.typescriptlang.org/)
 *   [Tailwind CSS](https://tailwindcss.com/)
 *   [ESLint](https://eslint.org/)
+*   [Jest](https://jestjs.io/) + [Testing Library](https://testing-library.com/) (testes automatizados)
 
 ## 🚀 Como Rodar
 
@@ -73,6 +74,42 @@ O projeto já está configurado com:
     ```
 
 3.  Acesse [http://localhost:3000](http://localhost:3000).
+
+## 🧪 Testes
+
+O projeto inclui testes automatizados com **Jest** cobrindo utilitários, query keys e rotas da API.
+
+### Rodar todos os testes
+
+```bash
+npm test
+```
+
+### Rodar em modo watch (re-executa ao salvar arquivos)
+
+```bash
+npm run test:watch
+```
+
+### Gerar relatório de cobertura
+
+```bash
+npm run test:coverage
+```
+
+### Estrutura dos testes
+
+```
+src/__tests__/
+├── utils/
+│   └── format.test.ts       
+├── hooks/
+│   └── keys.test.ts           
+└── api/
+    ├── contacts.test.ts      
+    ├── messages.test.ts      
+    └── settings.test.ts      
+```
 
 ## 📦 Estrutura de Arquivos Relevante
 

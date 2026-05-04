@@ -42,3 +42,11 @@ export async function GET() {
   await new Promise((resolve) => setTimeout(resolve, 500));
   return NextResponse.json(contacts);
 }
+
+export async function PATCH(req: Request) {
+  const { contactId, tags } = await req.json();
+  const contact = contacts.find((c) => c.id === contactId);
+  if (!contact) return NextResponse.json({ error: 'Not found' }, { status: 404 });
+  contact.tags = tags;
+  return NextResponse.json(contact);
+}
