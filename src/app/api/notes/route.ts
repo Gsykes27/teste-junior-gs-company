@@ -1,7 +1,7 @@
 import { Note } from '@/types';
 import { NextResponse } from 'next/server';
 
-let notes: Note[] = [
+const notes: Note[] = [
   { id: '1', contactId: '1', content: 'Cliente interessado no plano anual.', timestamp: new Date().toISOString() },
 ];
 
