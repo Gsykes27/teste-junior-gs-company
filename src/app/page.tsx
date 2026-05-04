@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gray-50 text-gray-800 font-sans selection:bg-blue-100 selection:text-blue-900">
       
-      {/* Hero Section */}
+     
       <header className="bg-white border-b border-gray-200">
         <div className="max-w-5xl mx-auto px-6 py-12 text-center">
           <div className="inline-block bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold tracking-wide mb-4">
@@ -22,7 +22,7 @@ export default function Home() {
 
       <main className="max-w-5xl mx-auto px-6 py-12 space-y-16">
         
-        {/* Passos */}
+        
         <section>
           <h2 className="text-2xl font-bold text-gray-900 mb-8 flex items-center gap-2">
             <span className="w-8 h-8 bg-blue-600 text-white rounded-lg flex items-center justify-center text-sm">1</span>
@@ -47,7 +47,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Rotas de API */}
+        
         <section>
           <h2 className="text-2xl font-bold text-gray-900 mb-8 flex items-center gap-2">
             <span className="w-8 h-8 bg-green-600 text-white rounded-lg flex items-center justify-center text-sm">2</span>
@@ -83,7 +83,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Dicas */}
+        
         <section className="bg-blue-50 rounded-2xl p-8 border border-blue-100">
           <h2 className="text-xl font-bold text-blue-900 mb-4">💡 Dicas do Tech Lead</h2>
           <ul className="list-disc list-inside space-y-2 text-blue-800">
@@ -94,7 +94,7 @@ export default function Home() {
           </ul>
         </section>
 
-        {/* CTA Final */}
+        
         <section className="text-center py-8">
           <Link 
             href="/chat" 
@@ -131,7 +131,7 @@ function ApiRoute({ method, path, desc }: { method: string, path: string, desc: 
   const color = method === 'GET' ? 'bg-blue-100 text-blue-700' : 'bg-green-100 text-green-700';
   return (
     <li className="flex items-start gap-3 text-sm">
-      <span className={`font-mono text-xs px-2 py-0.5 rounded ${color} font-bold min-w-[50px] text-center`}>
+      <span className={`font-mono text-xs px-2 py-0.5 rounded ${color} font-bold min-w-12.5 text-center`}>
         {method}
       </span>
       <div>
